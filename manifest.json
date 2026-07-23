@@ -1,18 +1,30 @@
 {
   "manifest_version": 3,
   "name": "Tab Connection Timer",
-  "version": "1.0.0",
-  "description": "Pauses selected web tabs on an editable daily schedule.",
+  "version": "1.1.0",
+  "description": "Pauses selected web tabs on independent daily schedules.",
   "permissions": [
     "alarms",
     "storage",
     "tabs"
   ],
+  "icons": {
+    "16": "icons/icon16.png",
+    "32": "icons/icon32.png",
+    "48": "icons/icon48.png",
+    "128": "icons/icon128.png"
+  },
   "background": {
     "service_worker": "background.js",
     "type": "module"
   },
   "action": {
+    "default_icon": {
+      "16": "icons/icon16.png",
+      "32": "icons/icon32.png",
+      "48": "icons/icon48.png",
+      "128": "icons/icon128.png"
+    },
     "default_title": "Tab Connection Timer",
     "default_popup": "popup.html"
   }

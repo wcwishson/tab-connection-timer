@@ -3,15 +3,38 @@
   <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>Tab connection paused</title>
+    <title>Paused by Tab Connection Timer</title>
     <link rel="stylesheet" href="sleep.css">
   </head>
   <body>
+    <header class="extension-bar">
+      <span class="brand-mark" aria-hidden="true"></span>
+      <strong class="extension-name">Tab Connection Timer</strong>
+      <span class="extension-state">Scheduled pause active</span>
+    </header>
     <main>
       <div class="status-mark" aria-hidden="true"></div>
-      <h1>Tab connection paused</h1>
-      <p>This tab will reload during the next active period.</p>
-      <p class="timezone">Schedule: Asia/Shanghai</p>
+      <p class="status-label">Scheduled by the extension</p>
+      <h1>Paused by Tab Connection Timer</h1>
+      <p class="network-note">
+        <strong>This is not a network error.</strong>
+        The extension replaced the website with this local page during its configured disconnection window.
+      </p>
+      <div class="resume-details">
+        <span>Automatic resume</span>
+        <strong>At the next active period</strong>
+        <span>Schedule time zone: Asia/Shanghai</span>
+      </div>
+      <div class="pause-actions" aria-label="Paused tab actions">
+        <button id="pause-control" class="secondary" type="button">
+          Pause control and open page
+        </button>
+        <button id="remove-target" class="danger" type="button">
+          Remove from watchlist
+        </button>
+        <p id="action-status" class="action-status" role="status" aria-live="polite"></p>
+      </div>
     </main>
+    <script type="module" src="sleep.js"></script>
   </body>
 </html>

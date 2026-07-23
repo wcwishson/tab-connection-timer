@@ -8,56 +8,49 @@
   </head>
   <body>
     <main>
-      <header>
+      <header class="app-header">
         <span class="indicator" id="indicator" aria-hidden="true"></span>
-        <div>
+        <div class="header-copy">
           <h1>Tab Connection Timer</h1>
-          <p id="phase">Checking schedule...</p>
+          <p id="phase" aria-live="polite">Checking China time...</p>
         </div>
+        <button
+          id="open-window"
+          class="window-button"
+          type="button"
+          title="Open in resizable window"
+          aria-label="Open in resizable window"
+        >&#x2197;</button>
       </header>
 
-      <dl>
-        <div>
-          <dt>Selected tabs</dt>
-          <dd>
-            <ul id="selected-tabs" class="selected-tabs">
-              <li class="empty-selection">None</li>
-            </ul>
-          </dd>
+      <section class="overview" aria-label="Timer overview">
+        <div class="overview-stat">
+          <span class="stat-label">Status</span>
+          <strong id="status">No tabs selected</strong>
         </div>
-        <div>
-          <dt>Status</dt>
-          <dd id="status">Disabled</dd>
+        <div class="overview-stat compact-stat">
+          <span class="stat-label">Time zone</span>
+          <strong>China</strong>
         </div>
-        <div>
-          <dt>Schedule</dt>
-          <dd id="schedule-summary">08:00-20:00, weekends paused</dd>
-        </div>
-      </dl>
-
-      <section class="schedule-settings" aria-labelledby="schedule-heading">
-        <h2 id="schedule-heading">Active interval</h2>
-        <div class="time-fields">
-          <label class="time-field" for="start-time">
-            <span>Start</span>
-            <input id="start-time" type="time" required>
-          </label>
-          <label class="time-field" for="end-time">
-            <span>End</span>
-            <input id="end-time" type="time" required>
-          </label>
-        </div>
-        <label class="checkbox-field" for="pause-weekends">
-          <input id="pause-weekends" type="checkbox">
-          <span>Pause over weekends</span>
-        </label>
-        <button id="save-schedule" class="secondary" type="button">Save schedule</button>
       </section>
 
-      <p class="message" id="message" role="status"></p>
-      <button id="enable" type="button">Enable for this tab</button>
-      <button id="disable-tab" class="danger" type="button">Disable for this tab</button>
-      <button id="toggle-timer" class="secondary" type="button">Disable timer</button>
+      <section class="tab-schedules" aria-labelledby="tab-schedules-heading">
+        <div class="section-heading">
+          <h2 id="tab-schedules-heading">Tab schedules</h2>
+          <span id="tab-count" class="tab-count">0</span>
+        </div>
+        <ul id="selected-tabs" class="selected-tabs">
+          <li class="empty-selection">No tabs selected</li>
+        </ul>
+      </section>
+
+      <section class="tab-actions" aria-label="Current tab actions">
+        <button id="enable" type="button">Enable for this tab</button>
+        <button id="disable-tab" class="danger" type="button">Disable for this tab</button>
+      </section>
+
+      <p class="message" id="message" role="status" aria-live="polite"></p>
+      <button id="toggle-timer" class="secondary" type="button">Disable timer for all tabs</button>
     </main>
     <script type="module" src="popup.js"></script>
   </body>

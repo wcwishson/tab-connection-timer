@@ -8,9 +8,12 @@ periods.
 ## Features
 
 - Control multiple `http://` and `https://` tabs.
-- Choose an active start and end time.
-- Optionally pause all selected tabs throughout the weekend.
+- Give each selected tab its own active start and end time.
+- Choose weekend behavior separately for each selected tab.
+- Pause control for one tab without losing its saved schedule or watchlist card.
+- Keep closed tabs and their schedules in place until the same page is reopened.
 - Remove any selected tab directly from the extension popup.
+- Open the controls in a resizable window when more space is needed.
 - Temporarily disable the timer for all tabs without losing the selected list.
 - Restore each tab to its own saved address when the active period begins.
 - Display all schedule times in Asia/Shanghai.
@@ -37,23 +40,40 @@ Do not delete or move the extracted folder while the extension is installed.
 The selected list shows each Chrome tab name. Use the `x` beside a name to
 remove that tab, or use **Disable for this tab** while viewing it.
 
+Closing a selected Chrome tab leaves a gray card with a red **Closed** status in the list. Opening
+the same page again reconnects that card without changing its schedule or
+position. Select the arrow in the popup header to manage the list in a
+resizable window.
+
 ## Set the Schedule
 
-1. Enter the start and end of the active period.
-2. Select **Pause over weekends** when Saturday and Sunday should remain
-   paused.
-3. Select **Save schedule**.
+1. Find the selected tab under **Tab schedules**.
+2. Enter that tab's start and end time.
+3. Select **Pause over weekends** when that tab should remain paused on
+   Saturday and Sunday.
+4. Select **Save schedule** inside the same tab panel.
 
-At the end of the active period, selected tabs switch to a local offline page.
-At the next active period, each tab reloads its saved web address. Chrome must
-be running for a transition to happen immediately; otherwise the correct state
-is applied when Chrome resumes.
+Repeat these steps for any other tab that needs a different schedule. Newly
+selected tabs start at 08:00-20:00 with weekends paused.
+
+Clear **Control this tab** when a selected page should temporarily be free from
+its schedule. Its card and settings remain saved. Select **Control this tab**
+again to resume the same schedule immediately.
+
+At the end of its active period, each tab switches to a local offline page. At
+the start of that tab's next active period, it reloads its saved web address.
+Chrome must be running for a transition to happen immediately; otherwise the
+correct state is applied when Chrome resumes.
+
+The paused page also provides **Pause control and open page** to keep the saved
+card while restoring access, and **Remove from watchlist** to restore the page
+and delete its saved entry.
 
 ## Global Control
 
-Select **Disable timer** to restore all sleeping tabs while retaining the
-selected list. The button changes to **Enable timer** so the schedule can be
-applied to the same tabs again.
+Select **Disable timer for all tabs** to restore all sleeping tabs while
+retaining the selected list. The button changes to **Enable timer for all
+tabs** so each tab's schedule can be applied again.
 
 ## Permissions and Privacy
 
