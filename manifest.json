@@ -1,0 +1,19 @@
+{
+  "manifest_version": 3,
+  "name": "Tab Connection Timer",
+  "version": "1.3.0",
+  "description": "Pauses selected web tabs on an editable daily schedule.",
+  "permissions": [
+    "alarms",
+    "storage",
+    "tabs"
+  ],
+  "background": {
+    "service_worker": "background.js",
+    "type": "module"
+  },
+  "action": {
+    "default_title": "Tab Connection Timer",
+    "default_popup": "popup.html"
+  }
+}

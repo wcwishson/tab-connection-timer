@@ -1,0 +1,11 @@
+.DS_Store
+Thumbs.db
+*.log
+*.tmp
+*.bak
+.cache/
+tmp/
+temp/
+node_modules/
+__pycache__/
+.pytest_cache/

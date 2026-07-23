@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Tab Connection Timer</title>
+    <link rel="stylesheet" href="popup.css">
+  </head>
+  <body>
+    <main>
+      <header>
+        <span class="indicator" id="indicator" aria-hidden="true"></span>
+        <div>
+          <h1>Tab Connection Timer</h1>
+          <p id="phase">Checking schedule...</p>
+        </div>
+      </header>
+
+      <dl>
+        <div>
+          <dt>Selected tabs</dt>
+          <dd>
+            <ul id="selected-tabs" class="selected-tabs">
+              <li class="empty-selection">None</li>
+            </ul>
+          </dd>
+        </div>
+        <div>
+          <dt>Status</dt>
+          <dd id="status">Disabled</dd>
+        </div>
+        <div>
+          <dt>Schedule</dt>
+          <dd id="schedule-summary">08:00-20:00, weekends paused</dd>
+        </div>
+      </dl>
+
+      <section class="schedule-settings" aria-labelledby="schedule-heading">
+        <h2 id="schedule-heading">Active interval</h2>
+        <div class="time-fields">
+          <label class="time-field" for="start-time">
+            <span>Start</span>
+            <input id="start-time" type="time" required>
+          </label>
+          <label class="time-field" for="end-time">
+            <span>End</span>
+            <input id="end-time" type="time" required>
+          </label>
+        </div>
+        <label class="checkbox-field" for="pause-weekends">
+          <input id="pause-weekends" type="checkbox">
+          <span>Pause over weekends</span>
+        </label>
+        <button id="save-schedule" class="secondary" type="button">Save schedule</button>
+      </section>
+
+      <p class="message" id="message" role="status"></p>
+      <button id="enable" type="button">Enable for this tab</button>
+      <button id="disable-tab" class="danger" type="button">Disable for this tab</button>
+      <button id="toggle-timer" class="secondary" type="button">Disable timer</button>
+    </main>
+    <script type="module" src="popup.js"></script>
+  </body>
+</html>
