@@ -1,15 +1,16 @@
 # Tab Connection Timer
 
-Tab Connection Timer is a Chrome extension that pauses selected web tabs on a
-daily schedule and restores them during the active period. It is useful for
-pages that remain connected and consume resources when left open for long
-periods.
+Tab Connection Timer is a Chrome extension that controls when selected web tabs
+may stay connected. Each tab can either connect during its time window or be
+disconnected during that window. It is useful for pages that remain connected
+and consume resources when left open for long periods.
 
 ## Features
 
 - Control multiple `http://` and `https://` tabs.
 - Give each selected tab its own active start and end time.
-- Choose weekend behavior separately for each selected tab.
+- Choose whether each tab connects or disconnects during its time window.
+- Choose which days each tab's time window applies.
 - Pause control for one tab without losing its saved schedule or watchlist card.
 - Keep closed tabs and their schedules in place until the same page is reopened.
 - Remove any selected tab directly from the extension popup.
@@ -48,20 +49,30 @@ resizable window.
 ## Set the Schedule
 
 1. Find the selected tab under **Tab schedules**.
-2. Enter that tab's start and end time.
-3. Select **Pause over weekends** when that tab should remain paused on
-   Saturday and Sunday.
-4. Select **Save schedule** inside the same tab panel.
+2. Choose **Connect during this window** to keep the current behavior, or
+   **Disconnect during this window** to invert it.
+3. Enter that tab's start and end time.
+4. Under **Apply window on**, check each day when the chosen window behavior
+   should apply.
+5. Select **Save schedule** inside the same tab panel.
 
 Repeat these steps for any other tab that needs a different schedule. Newly
-selected tabs start at 08:00-20:00 with weekends paused.
+selected tabs start in **Connect during this window** mode at 08:00-20:00 with
+Monday through Friday checked.
+
+On an unchecked day, the tab stays in the opposite state for the whole day.
+For example, an unchecked day is disconnected in **Connect during this
+window** mode, but connected in **Disconnect during this window** mode. Check
+all seven days to apply the window every day, or clear all seven to keep the
+opposite state every day.
 
 Clear **Control this tab** when a selected page should temporarily be free from
 its schedule. Its card and settings remain saved. Select **Control this tab**
 again to resume the same schedule immediately.
 
-At the end of its active period, each tab switches to a local offline page. At
-the start of that tab's next active period, it reloads its saved web address.
+Whenever a tab's schedule says it should be disconnected, it switches to a
+local offline page. When its next connected period begins, it reloads its saved
+web address.
 Chrome must be running for a transition to happen immediately; otherwise the
 correct state is applied when Chrome resumes.
 

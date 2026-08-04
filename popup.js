@@ -1,7 +1,9 @@
 import {
+  CONNECTION_MODES,
   getScheduleState,
   normalizeSettings,
-  validateScheduleSettings
+  validateScheduleSettings,
+  WEEKDAYS
 } from "./schedule.js";
 import { loadTimerState } from "./state.js";
 
@@ -154,13 +156,17 @@ function createTabSchedule(target, activeTabId) {
   const controlLabel = document.createElement("label");
   const control = document.createElement("input");
   const controlText = document.createElement("span");
+  const modeLabel = document.createElement("label");
+  const modeCaption = document.createElement("span");
+  const mode = document.createElement("select");
   const timeFields = document.createElement("div");
   const start = createTimeField(target.targetId, "start-time", "Start", schedule.startTime);
   const end = createTimeField(target.targetId, "end-time", "End", schedule.endTime);
+  const daysField = document.createElement("fieldset");
+  const daysLegend = document.createElement("legend");
+  const daysGrid = document.createElement("div");
+  const dayInputs = [];
   const footer = document.createElement("div");
-  const weekendLabel = document.createElement("label");
-  const weekend = document.createElement("input");
-  const weekendText = document.createElement("span");
   const save = document.createElement("button");
   const isCurrent = target.tabId === activeTabId;
   const isClosed = target.status === "closed";
@@ -190,13 +196,43 @@ function createTabSchedule(target, activeTabId) {
   control.checked = target.enabled !== false;
   control.setAttribute("data-field", "control-enabled");
   controlText.textContent = "Control this tab";
+  modeLabel.className = "mode-field";
+  mode.id = `connection-mode-${target.targetId}`;
+  mode.setAttribute("data-field", "connection-mode");
+  modeLabel.htmlFor = mode.id;
+  modeCaption.textContent = "Window behavior";
+  for (const [value, label] of [
+    [CONNECTION_MODES.CONNECT, "Connect during this window"],
+    [CONNECTION_MODES.DISCONNECT, "Disconnect during this window"]
+  ]) {
+    const option = document.createElement("option");
+    option.value = value;
+    option.textContent = label;
+    mode.append(option);
+  }
+  mode.value = schedule.connectionMode;
   timeFields.className = "time-fields";
+  daysField.className = "days-field";
+  daysLegend.textContent = "Apply window on";
+  daysGrid.className = "weekday-grid";
+  for (const day of WEEKDAYS) {
+    const dayLabel = document.createElement("label");
+    const dayInput = document.createElement("input");
+    const dayText = document.createElement("span");
+
+    dayLabel.className = "weekday-option";
+    dayInput.type = "checkbox";
+    dayInput.value = day;
+    dayInput.checked = schedule.windowDays.includes(day);
+    dayInput.setAttribute("data-field", "window-day");
+    dayInput.setAttribute("data-day", day);
+    dayInput.setAttribute("aria-label", day);
+    dayText.textContent = day;
+    dayLabel.append(dayInput, dayText);
+    daysGrid.append(dayLabel);
+    dayInputs.push(dayInput);
+  }
   footer.className = "schedule-footer";
-  weekendLabel.className = "checkbox-field";
-  weekend.type = "checkbox";
-  weekend.checked = schedule.pauseWeekends;
-  weekend.setAttribute("data-field", "pause-weekends");
-  weekendText.textContent = "Pause over weekends";
   save.type = "button";
   save.className = "save-tab-schedule";
   save.textContent = "Save schedule";
@@ -231,7 +267,8 @@ function createTabSchedule(target, activeTabId) {
     const updatedSchedule = {
       startTime: start.input.value,
       endTime: end.input.value,
-      pauseWeekends: weekend.checked
+      windowDays: dayInputs.filter((input) => input.checked).map((input) => input.value),
+      connectionMode: mode.value
     };
     const validationError = validateScheduleSettings(updatedSchedule);
     if (validationError) {
@@ -257,10 +294,11 @@ function createTabSchedule(target, activeTabId) {
   identity.append(title, meta);
   heading.append(identity, remove);
   controlLabel.append(control, controlText);
+  modeLabel.append(modeCaption, mode);
   timeFields.append(start.label, end.label);
-  weekendLabel.append(weekend, weekendText);
-  footer.append(weekendLabel, save);
-  editor.append(controlLabel, timeFields, footer);
+  daysField.append(daysLegend, daysGrid);
+  footer.append(save);
+  editor.append(controlLabel, modeLabel, timeFields, daysField, footer);
   row.append(heading, editor);
   clockTargets.push({ target: { ...target, schedule }, status });
   return row;

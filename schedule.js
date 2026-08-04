@@ -1,8 +1,26 @@
 export const TIME_ZONE = "Asia/Shanghai";
+export const CONNECTION_MODES = Object.freeze({
+  CONNECT: "connect",
+  DISCONNECT: "disconnect"
+});
+
+export const WEEKDAYS = Object.freeze([
+  "Mon",
+  "Tue",
+  "Wed",
+  "Thu",
+  "Fri",
+  "Sat",
+  "Sun"
+]);
+
+const DEFAULT_WINDOW_DAYS = Object.freeze(WEEKDAYS.slice(0, 5));
+
 export const DEFAULT_SETTINGS = Object.freeze({
   startTime: "08:00",
   endTime: "20:00",
-  pauseWeekends: true
+  windowDays: DEFAULT_WINDOW_DAYS,
+  connectionMode: CONNECTION_MODES.CONNECT
 });
 
 const formatterCache = new Map();
@@ -10,6 +28,26 @@ const TIME_PATTERN = /^(?:[01]\d|2[0-3]):[0-5]\d$/;
 
 function isValidTime(value) {
   return typeof value === "string" && TIME_PATTERN.test(value);
+}
+
+function isValidConnectionMode(value) {
+  return value === CONNECTION_MODES.CONNECT || value === CONNECTION_MODES.DISCONNECT;
+}
+
+function isValidWindowDays(value) {
+  return Array.isArray(value) && value.every((day) => WEEKDAYS.includes(day));
+}
+
+function normalizeWindowDays(settings) {
+  if (Array.isArray(settings?.windowDays)) {
+    return WEEKDAYS.filter((day) => settings.windowDays.includes(day));
+  }
+
+  if (typeof settings?.pauseWeekends === "boolean") {
+    return settings.pauseWeekends ? [...DEFAULT_WINDOW_DAYS] : [...WEEKDAYS];
+  }
+
+  return [...DEFAULT_WINDOW_DAYS];
 }
 
 function timeToMinutes(value) {
@@ -21,6 +59,12 @@ export function validateScheduleSettings(settings) {
   if (!isValidTime(settings?.startTime) || !isValidTime(settings?.endTime)) {
     return "Enter a valid start and end time.";
   }
+  if (settings?.connectionMode !== undefined && !isValidConnectionMode(settings.connectionMode)) {
+    return "Choose a valid window behavior.";
+  }
+  if (settings?.windowDays !== undefined && !isValidWindowDays(settings.windowDays)) {
+    return "Choose valid days for the window.";
+  }
   if (settings.startTime === settings.endTime) {
     return "Start and end times must be different.";
   }
@@ -31,10 +75,10 @@ export function normalizeSettings(settings = {}) {
   const normalized = {
     startTime: isValidTime(settings?.startTime) ? settings.startTime : DEFAULT_SETTINGS.startTime,
     endTime: isValidTime(settings?.endTime) ? settings.endTime : DEFAULT_SETTINGS.endTime,
-    pauseWeekends:
-      typeof settings?.pauseWeekends === "boolean"
-        ? settings.pauseWeekends
-        : DEFAULT_SETTINGS.pauseWeekends
+    windowDays: normalizeWindowDays(settings),
+    connectionMode: isValidConnectionMode(settings?.connectionMode)
+      ? settings.connectionMode
+      : DEFAULT_SETTINGS.connectionMode
   };
 
   if (normalized.startTime === normalized.endTime) {
@@ -74,14 +118,18 @@ export function getScheduleState(
       .map((part) => [part.type, part.value])
   );
   const minutes = Number(parts.hour) * 60 + Number(parts.minute);
-  const weekend = parts.weekday === "Sat" || parts.weekday === "Sun";
   const startMinutes = timeToMinutes(schedule.startTime);
   const endMinutes = timeToMinutes(schedule.endTime);
-  const active =
+  const inWindow =
     startMinutes < endMinutes
       ? minutes >= startMinutes && minutes < endMinutes
       : minutes >= startMinutes || minutes < endMinutes;
-  const sleeping = (schedule.pauseWeekends && weekend) || !active;
+  const windowApplies = schedule.windowDays.includes(parts.weekday);
+  const sleeping = windowApplies
+    ? schedule.connectionMode === CONNECTION_MODES.DISCONNECT
+      ? inWindow
+      : !inWindow
+    : schedule.connectionMode === CONNECTION_MODES.CONNECT;
 
   return {
     sleeping,

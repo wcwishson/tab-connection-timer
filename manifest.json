@@ -1,8 +1,8 @@
 {
   "manifest_version": 3,
   "name": "Tab Connection Timer",
-  "version": "1.1.0",
-  "description": "Pauses selected web tabs on independent daily schedules.",
+  "version": "1.2.0",
+  "description": "Connects or pauses selected web tabs on independent daily schedules.",
   "permissions": [
     "alarms",
     "storage",
